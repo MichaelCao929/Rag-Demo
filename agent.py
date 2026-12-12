@@ -12,11 +12,10 @@ This implements Function Calling from scratch — no LangChain agent abstraction
 so the tool schema design and execution loop are fully visible and controllable.
 """
 
-import os
-from dotenv import load_dotenv
 import anthropic
+from dotenv import load_dotenv
 
-from tools import TOOL_SCHEMAS, TOOL_MAP
+from tools import TOOL_MAP, TOOL_SCHEMAS
 
 load_dotenv()
 

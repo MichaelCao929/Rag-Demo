@@ -4,13 +4,14 @@ Usage: python query.py
 """
 
 import os
+
 from dotenv import load_dotenv
 from langchain_anthropic import ChatAnthropic
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_chroma import Chroma
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_chroma import Chroma
 
 load_dotenv()
 
@@ -100,7 +101,7 @@ def run_repl(chain, retriever) -> None:
             if key not in seen:
                 sources.append(f"  - {doc.metadata.get('source', 'unknown')} (page {doc.metadata.get('page', '?')})")
                 seen.add(key)
-        print(f"\nSources:\n" + "\n".join(sources) + "\n")
+        print("\nSources:\n" + "\n".join(sources) + "\n")
 
 
 if __name__ == "__main__":

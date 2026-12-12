@@ -1,0 +1,5 @@
+line-length = 120
+exclude = ["venv", "frontend", "chroma_db", "__pycache__"]
+
+[lint]
+select = ["E", "F", "I"]

@@ -7,8 +7,9 @@ The underlying _*_raw functions can be imported directly by agent.py.
 
 import os
 from datetime import datetime
-from langchain_core.tools import tool
+
 from langchain_chroma import Chroma
+from langchain_core.tools import tool
 from langchain_huggingface import HuggingFaceEmbeddings
 
 CHROMA_DIR = "./chroma_db"

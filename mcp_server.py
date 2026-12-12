@@ -20,9 +20,10 @@ Claude Desktop config (~/.claude/claude_desktop_config.json):
 
 import os
 from datetime import datetime
-from mcp.server.fastmcp import FastMCP
+
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
+from mcp.server.fastmcp import FastMCP
 
 CHROMA_DIR = "./chroma_db"
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
