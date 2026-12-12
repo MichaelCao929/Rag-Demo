@@ -8,9 +8,8 @@ Four runnable entry points, from simple to advanced:
 |-------------|-------------|
 | `query.py` | Simple RAG chain — LCEL retriever → Claude |
 | `agent.py` | ReAct agent — native Anthropic tool_use loop |
-| `mcp_server.py` | MCP Server — exposes tools to any MCP client |
-| `backend/` + `frontend/` | **Full-stack web app** — React + FastAPI with streaming UI |
 | `mcp_server.py` | MCP Server — exposes tools to any MCP-compatible client |
+| `backend/` + `frontend/` | **Full-stack web app** — React + FastAPI with streaming UI |
 
 ---
 
@@ -22,7 +21,7 @@ Four runnable entry points, from simple to advanced:
 PDF documents
     ↓ PyPDFLoader
 Raw text
-    ↓ RecursiveCharacterTextSplitter (1000 tokens, 200 overlap)
+    ↓ RecursiveCharacterTextSplitter (1000 characters, 200 overlap)
 Chunks
     ↓ HuggingFace all-MiniLM-L6-v2
 Embeddings → ChromaDB (local)
@@ -222,6 +221,10 @@ rag-demo/
 ├── docker-compose.yml
 ├── chroma_db/             # Persisted vector store (git-ignored)
 ├── docs/                  # Source PDFs
+├── eval/
+│   ├── questions.json     # Hand-written eval question set
+│   ├── run_eval.py        # Retrieval, not-found, and faithfulness checks
+│   └── results.md         # Latest eval run output
 ├── requirements.txt
 └── .env                   # ANTHROPIC_API_KEY (git-ignored)
 ```
@@ -230,7 +233,7 @@ rag-demo/
 
 ## Design decisions
 
-- **Chunking:** `RecursiveCharacterTextSplitter` (1000 tokens, 200 overlap) preserves sentence boundaries while keeping context manageable.
+- **Chunking:** `RecursiveCharacterTextSplitter` (1000 characters, 200 overlap) preserves sentence boundaries while keeping context manageable.
 - **Embeddings:** `sentence-transformers/all-MiniLM-L6-v2` runs locally — zero API cost at retrieval time.
 - **Vector store:** ChromaDB persists to disk; no re-embedding needed across sessions.
 - **Agent layer:** Anthropic SDK directly rather than LangChain agents — the `tool_use` loop is 30 lines and fully transparent. Easier to debug, extend, and reason about than framework abstractions.
@@ -238,9 +241,29 @@ rag-demo/
 - **Streaming:** FastAPI `StreamingResponse` with SSE + `AsyncAnthropic` client; the frontend reads chunks via `fetch` + `ReadableStream` — no WebSocket needed.
 - **LLM:** Claude Haiku for cost-efficient answers; swap to `claude-sonnet-4-6` in `agent.py` / `backend/main.py` for harder reasoning tasks.
 
+---
+
+## Evaluation
+
+`eval/run_eval.py` checks the pipeline against a small hand-written question set (`eval/questions.json`) covering all three sample documents, plus a few questions with no answer in the docs:
+
+- **Retrieval (hit rate / MRR)** — runs the same retrieval as the app (same embedding model, ChromaDB, k=4) and checks whether the expected source document lands in the top 4 results, and how high it ranks. Doesn't need an API key.
+- **Not-found check** — for the out-of-scope questions, calls the same prompt the app uses and checks whether the answer correctly declines instead of guessing. Needs `ANTHROPIC_API_KEY`.
+- **Faithfulness check (optional)** — asks Claude to judge whether each in-scope answer is actually supported by the retrieved passages. A cheap sanity check, not a rigorous metric. Needs `ANTHROPIC_API_KEY`.
+
+```bash
+python eval/run_eval.py                        # retrieval metrics only
+python eval/run_eval.py --generate             # + not-found check
+python eval/run_eval.py --generate --faithfulness   # + faithfulness check
+```
+
+Results are printed to the console and written to `eval/results.md`.
+
+**Latest results:** retrieval hit rate 13/13 (100%), MRR 0.962, across the 13 in-scope questions. The not-found and faithfulness checks need an `ANTHROPIC_API_KEY` to run — see `eval/results.md` for the most recent full run.
+
 ## Potential extensions
 
 - Multi-tenant support (separate ChromaDB collections per user/project)
 - Reranking with a cross-encoder for higher retrieval precision
-- Evaluation framework (RAGAS) to measure retrieval and answer quality
 - Auth layer (JWT) to protect the `/api/upload` endpoint
+- OCR for scanned PDFs (current ingestion assumes extractable text)
