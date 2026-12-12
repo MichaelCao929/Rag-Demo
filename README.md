@@ -259,7 +259,7 @@ python eval/run_eval.py --generate --faithfulness   # + faithfulness check
 
 Results are printed to the console and written to `eval/results.md`.
 
-**Latest results:** retrieval hit rate 13/13 (100%), MRR 0.962, across the 13 in-scope questions. The not-found and faithfulness checks need an `ANTHROPIC_API_KEY` to run — see `eval/results.md` for the most recent full run.
+**Latest results:** retrieval hit rate 13/13 (100%), MRR 0.962; all 4 out-of-scope questions correctly declined instead of guessing; all 13 in-scope answers judged faithful to the retrieved passages. See `eval/results.md` for the full breakdown, including a heuristic gap the first full run exposed (fixed, noted inline).
 
 ## Potential extensions
 
