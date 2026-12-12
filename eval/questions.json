@@ -1,0 +1,121 @@
+[
+  {
+    "id": "q01",
+    "question": "What is the age range for prospective stem cell donors under the ASCR policy?",
+    "in_scope": true,
+    "expected_source": "stem-cell-registry-policy.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q02",
+    "question": "How long are donor records retained after the date of last clinical activity?",
+    "in_scope": true,
+    "expected_source": "stem-cell-registry-policy.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q03",
+    "question": "Within how many hours must a suspected data breach be reported to the Registry Data Governance Officer?",
+    "in_scope": true,
+    "expected_source": "stem-cell-registry-policy.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q04",
+    "question": "What encryption protocol is used for data transmitted between the registry and its integrated platforms?",
+    "in_scope": true,
+    "expected_source": "stem-cell-registry-policy.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q05",
+    "question": "What are the three data classification tiers used by the registry, and who can access each one?",
+    "in_scope": true,
+    "expected_source": "stem-cell-registry-policy.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q06",
+    "question": "How many allogeneic haematopoietic stem cell transplants did the ASCR facilitate in 2024?",
+    "in_scope": true,
+    "expected_source": "transplant-outcomes-2024.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q07",
+    "question": "What was the one-year overall survival rate for transplants in 2024, compared to 2023?",
+    "in_scope": true,
+    "expected_source": "transplant-outcomes-2024.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q08",
+    "question": "Which version of PostgreSQL was the registry database migrated to during the Q2 2024 infrastructure upgrade?",
+    "in_scope": true,
+    "expected_source": "transplant-outcomes-2024.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q09",
+    "question": "How many research data access requests did the registry receive in 2024, and how many were approved?",
+    "in_scope": true,
+    "expected_source": "transplant-outcomes-2024.pdf",
+    "expected_page": 0
+  },
+  {
+    "id": "q10",
+    "question": "How many Stenotrophomonas maltophilia complex isolates were identified in this study, and how many had complete clinical data available?",
+    "in_scope": true,
+    "expected_source": "s41598-026-59102-9_reference.pdf",
+    "expected_page": 7
+  },
+  {
+    "id": "q11",
+    "question": "What whole genome sequencing platform was used in this study?",
+    "in_scope": true,
+    "expected_source": "s41598-026-59102-9_reference.pdf",
+    "expected_page": 5
+  },
+  {
+    "id": "q12",
+    "question": "What was the in-hospital mortality rate for S. maltophilia versus non-S. maltophilia bacteraemia, and was the difference statistically significant?",
+    "in_scope": true,
+    "expected_source": "s41598-026-59102-9_reference.pdf",
+    "expected_page": 8
+  },
+  {
+    "id": "q13",
+    "question": "What percentage of sequenced isolates carried the blaL1 resistance gene?",
+    "in_scope": true,
+    "expected_source": "s41598-026-59102-9_reference.pdf",
+    "expected_page": 8
+  },
+  {
+    "id": "q14",
+    "question": "Who is the current CEO of the Australian Stem Cell Registry?",
+    "in_scope": false,
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q15",
+    "question": "What was the cord blood transplant survival rate in 2022?",
+    "in_scope": false,
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q16",
+    "question": "What antimicrobial resistance genes were found in the Elizabethkingia bloodstream infection isolates in this study?",
+    "in_scope": false,
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q17",
+    "question": "How much funding did the ASCR registry receive from the Australian federal government in 2024?",
+    "in_scope": false,
+    "expected_source": null,
+    "expected_page": null
+  }
+]
