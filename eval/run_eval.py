@@ -41,11 +41,12 @@ SYSTEM_PROMPT = (
 
 NOT_FOUND_PHRASES = [
     "don't know", "do not know", "couldn't find", "could not find",
-    "doesn't contain", "does not contain", "no information",
+    "doesn't contain", "does not contain", "do not contain", "no information",
     "cannot find", "can't find", "not available in", "not mentioned",
     "doesn't mention", "does not mention", "not in the provided",
     "not in the document", "isn't in the context", "is not in the context",
-    "unable to find", "no mention of",
+    "unable to find", "no mention of", "cannot answer", "can't answer",
+    "unable to answer", "doesn't provide", "does not provide", "do not provide",
 ]
 
 
