@@ -1,6 +1,6 @@
-# Healthcare Document Q&A — RAG Pipeline
+# Document Q&A — RAG Pipeline
 
-A Retrieval-Augmented Generation (RAG) pipeline for querying healthcare and compliance documents using natural language. Built with LangChain, ChromaDB, and Claude (Anthropic).
+A Retrieval-Augmented Generation (RAG) pipeline for querying documents using natural language. Built with LangChain, ChromaDB, and Claude (Anthropic).
 
 Four runnable entry points, from simple to advanced:
 
